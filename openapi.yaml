@@ -1,0 +1,265 @@
+
+openapi: 3.0.3
+
+info:
+  title: Sistema de Gestão de Hotel
+  description: API REST para gerir hóspedes, tipos de quarto, quartos e reservas.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3001
+    description: Servidor local
+
+paths:
+
+  /api/hospedes:
+    get:
+      summary: Listar todos os hóspedes
+      responses:
+        '200':
+          description: Lista de hóspedes
+    post:
+      summary: Criar um hóspede
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Hospede'
+      responses:
+        '201':
+          description: Hóspede criado com sucesso
+
+  /api/hospedes/{id}:
+    put:
+      summary: Atualizar um hóspede
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Hospede'
+      responses:
+        '200':
+          description: Hóspede atualizado
+    delete:
+      summary: Eliminar um hóspede
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Hóspede eliminado
+
+  /api/tipos-quarto:
+    get:
+      summary: Listar tipos de quarto
+      responses:
+        '200':
+          description: Lista de tipos de quarto
+    post:
+      summary: Criar tipo de quarto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TipoQuarto'
+      responses:
+        '201':
+          description: Tipo de quarto criado
+
+  /api/tipos-quarto/{id}:
+    put:
+      summary: Atualizar tipo de quarto
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TipoQuarto'
+      responses:
+        '200':
+          description: Tipo de quarto atualizado
+    delete:
+      summary: Eliminar tipo de quarto
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Tipo de quarto eliminado
+
+  /api/quartos:
+    get:
+      summary: Listar quartos
+      responses:
+        '200':
+          description: Lista de quartos
+    post:
+      summary: Criar quarto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quarto'
+      responses:
+        '201':
+          description: Quarto criado
+
+  /api/quartos/{id}:
+    put:
+      summary: Atualizar quarto
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quarto'
+      responses:
+        '200':
+          description: Quarto atualizado
+    delete:
+      summary: Eliminar quarto
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Quarto eliminado
+
+  /api/reservas:
+    get:
+      summary: Listar reservas
+      responses:
+        '200':
+          description: Lista de reservas
+    post:
+      summary: Criar reserva
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reserva'
+      responses:
+        '201':
+          description: Reserva criada
+
+  /api/reservas/{id}:
+    put:
+      summary: Atualizar reserva
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reserva'
+      responses:
+        '200':
+          description: Reserva atualizada
+    delete:
+      summary: Eliminar reserva
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: Reserva eliminada
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+
+  schemas:
+    Hospede:
+      type: object
+      properties:
+        nome:
+          type: string
+        email:
+          type: string
+        telefone:
+          type: string
+        nacionalidade:
+          type: string
+      required:
+        - nome
+        - email
+
+    TipoQuarto:
+      type: object
+      properties:
+        nome:
+          type: string
+        capacidade:
+          type: integer
+        descricao:
+          type: string
+      required:
+        - nome
+        - capacidade
+
+    Quarto:
+      type: object
+      properties:
+        numero:
+          type: integer
+        andar:
+          type: integer
+        preco_noite:
+          type: number
+        estado:
+          type: string
+          enum:
+            - Disponivel
+            - Ocupado
+            - Manutencao
+        id_tipo:
+          type: integer
+      required:
+        - numero
+        - andar
+        - preco_noite
+        - estado
+        - id_tipo
+
+    Reserva:
+      type: object
+      properties:
+        id_hospede:
+          type: integer
+        id_quarto:
+          type: integer
+        data_entrada:
+          type: string
+          format: date
+        data_saida:
+          type: string
+          format: date
+        estado:
+          type: string
+          enum:
+            - Pendente
+            - Confirmada
+            - Concluida
+            - Cancelada
+        valor_total:
+          type: number
+      required:
+        - id_hospede
+        - id_quarto
+        - data_entrada
+        - data_saida
+        - estado
+        - valor_total
