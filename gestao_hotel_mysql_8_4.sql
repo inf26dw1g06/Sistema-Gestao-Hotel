@@ -1,8 +1,3 @@
--- Sistema de Gestao de Hotel
--- MySQL Community Server 8.4.x
--- Script de criacao e povoamento: 4 tabelas, 30 registos por tabela.
--- Os dados sao ficticios e destinam-se a testes academicos.
-
 CREATE DATABASE IF NOT EXISTS gestao_hotel
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_0900_ai_ci;
@@ -204,12 +199,3 @@ UNION ALL SELECT 'Tipos_Quarto', COUNT(*) FROM Tipos_Quarto
 UNION ALL SELECT 'Quartos', COUNT(*) FROM Quartos
 UNION ALL SELECT 'Reservas', COUNT(*) FROM Reservas;
 
--- Exemplos de consultas uteis para testar os relacionamentos:
--- SELECT * FROM Quartos WHERE estado = 'Disponivel';
--- SELECT h.nome, r.id_reserva, r.data_entrada, r.data_saida, r.estado
--- FROM Reservas r JOIN Hospedes h ON h.id_hospede = r.id_hospede;
--- SELECT q.numero, tq.nome AS tipo, q.preco_noite
--- FROM Quartos q JOIN Tipos_Quarto tq ON tq.id_tipo = q.id_tipo;
-
--- Nota: a verificacao de sobreposicao de datas de reservas deve ser feita
--- na logica da API Node.js antes de inserir/atualizar uma reserva.
