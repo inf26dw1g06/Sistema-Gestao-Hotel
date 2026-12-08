@@ -7,7 +7,7 @@ const estadosValidos = [
     'Cancelada'
 ];
 
-// Verificar datas
+
 function datasValidas(entrada, saida) {
     return /^\d{4}-\d{2}-\d{2}$/.test(entrada || '') &&
            /^\d{4}-\d{2}-\d{2}$/.test(saida || '') &&
@@ -16,7 +16,7 @@ function datasValidas(entrada, saida) {
            !Number.isNaN(Date.parse(saida));
 }
 
-// Verificar se o quarto está livre nas datas
+
 async function verificarDisponibilidade(id_quarto, entrada, saida, id_reserva = 0) {
     const [reservas] = await pool.query(
         `SELECT id_reserva
@@ -32,7 +32,7 @@ async function verificarDisponibilidade(id_quarto, entrada, saida, id_reserva = 
     return reservas.length === 0;
 }
 
-// Calcular valor total da reserva
+
 async function calcularValor(id_quarto, entrada, saida) {
     const [quartos] = await pool.query(
         'SELECT preco_noite FROM Quartos WHERE id_quarto = ?',
@@ -49,7 +49,7 @@ async function calcularValor(id_quarto, entrada, saida) {
     return Number((Number(quartos[0].preco_noite) * noites).toFixed(2));
 }
 
-// GET - Listar reservas
+
 exports.listarReservas = async (req, res) => {
     try {
         const [reservas] = await pool.query(`
@@ -68,7 +68,7 @@ exports.listarReservas = async (req, res) => {
     }
 };
 
-// GET - Consultar reserva por ID
+
 exports.obterReserva = async (req, res) => {
     try {
         const [reservas] = await pool.query(
@@ -87,7 +87,7 @@ exports.obterReserva = async (req, res) => {
     }
 };
 
-// POST - Criar reserva
+
 exports.criarReserva = async (req, res) => {
     try {
         const {
@@ -161,7 +161,7 @@ exports.criarReserva = async (req, res) => {
     }
 };
 
-// PUT - Atualizar reserva
+
 exports.atualizarReserva = async (req, res) => {
     try {
         const {
@@ -246,7 +246,7 @@ exports.atualizarReserva = async (req, res) => {
     }
 };
 
-// DELETE - Eliminar reserva
+
 exports.eliminarReserva = async (req, res) => {
     try {
         const [resultado] = await pool.query(
