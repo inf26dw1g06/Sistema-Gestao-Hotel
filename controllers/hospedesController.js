@@ -1,7 +1,7 @@
 
 const pool = require('../config/database');
 
-// GET - Consultar todos os hóspedes
+
 exports.listarHospedes = async (req, res) => {
     try {
         const [hospedes] = await pool.query(
@@ -14,7 +14,7 @@ exports.listarHospedes = async (req, res) => {
     }
 };
 
-// GET - Consultar um hóspede pelo ID
+
 exports.obterHospede = async (req, res) => {
     try {
         const [hospedes] = await pool.query(
@@ -33,7 +33,7 @@ exports.obterHospede = async (req, res) => {
     }
 };
 
-// POST - Criar um hóspede
+
 exports.criarHospede = async (req, res) => {
     try {
         const { nome, email, telefone, nacionalidade } = req.body;
@@ -64,7 +64,7 @@ exports.criarHospede = async (req, res) => {
     }
 };
 
-// PUT - Atualizar um hóspede
+
 exports.atualizarHospede = async (req, res) => {
     try {
         const { nome, email, telefone, nacionalidade } = req.body;
@@ -99,7 +99,7 @@ exports.atualizarHospede = async (req, res) => {
 };
 
 
-// DELETE - Eliminar um hóspede
+
 exports.eliminarHospede = async (req, res) => {
     try {
         const [resultado] = await pool.query(
