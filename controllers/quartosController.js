@@ -1,6 +1,6 @@
 const pool = require('../config/database');
 
-// GET - Listar todos os quartos
+
 exports.listarQuartos = async (req, res) => {
     try {
         const [quartos] = await pool.query(`
@@ -17,7 +17,7 @@ exports.listarQuartos = async (req, res) => {
     }
 };
 
-// GET - Consultar quarto pelo ID
+
 exports.obterQuarto = async (req, res) => {
     try {
         const [quartos] = await pool.query(
@@ -36,7 +36,7 @@ exports.obterQuarto = async (req, res) => {
     }
 };
 
-// POST - Criar quarto
+
 exports.criarQuarto = async (req, res) => {
     try {
         const { numero, andar, preco_noite, estado, id_tipo } = req.body;
@@ -81,7 +81,7 @@ exports.criarQuarto = async (req, res) => {
     }
 };
 
-// PUT - Atualizar quarto
+
 exports.atualizarQuarto = async (req, res) => {
     try {
         const { numero, andar, preco_noite, estado, id_tipo } = req.body;
@@ -127,7 +127,7 @@ exports.atualizarQuarto = async (req, res) => {
 
 
 
- // DELETE - Eliminar quarto
+ 
 exports.eliminarQuarto = async (req, res) => {
     try {
         const [resultado] = await pool.query(
